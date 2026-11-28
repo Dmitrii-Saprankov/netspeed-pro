@@ -183,6 +183,72 @@ body{min-height:100vh}
   .gauge-caption{margin-top:8px}
   .panel-toggle{padding-bottom:9px;margin-bottom:7px}
 }
+
+/* Viewport-adaptive test card and gauge */
+@media (min-width:701px) {
+  [data-section="test"] {
+    min-height: clamp(500px, calc(100svh - 210px), 760px);
+    padding: clamp(14px, 2.2svh, 24px) clamp(16px, 2vw, 28px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  [data-section="test"] .test-visuals {
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: center;
+    gap: clamp(14px, 2vw, 28px);
+    margin: clamp(10px, 1.8svh, 22px) 0;
+  }
+  [data-section="test"] .single-gauge-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(10px, 1.8svh, 22px) clamp(10px, 1.4vw, 20px);
+  }
+  [data-section="test"] .metric-switch {
+    gap: clamp(8px, 1vw, 16px);
+    margin: 0 clamp(4px, .8vw, 12px) clamp(10px, 1.8svh, 20px);
+  }
+  [data-section="test"] .metric-switch button {
+    min-width: 0;
+    padding-left: clamp(12px, 1.5vw, 22px);
+    padding-right: clamp(12px, 1.5vw, 22px);
+  }
+  [data-section="test"] .gauge {
+    width: clamp(205px, min(28vw, 34svh), 300px);
+    margin: clamp(6px, 1.2svh, 16px) auto clamp(8px, 1.5svh, 20px);
+  }
+  [data-section="test"] .test-visuals .chart {
+    height: clamp(175px, 27svh, 270px);
+    min-height: 175px;
+    max-height: 270px;
+  }
+}
+@media (max-width:700px) {
+  [data-section="test"] {
+    min-height: 0;
+    padding: 14px 12px 18px;
+  }
+  [data-section="test"] .test-visuals {
+    grid-template-columns: 1fr;
+    gap: clamp(10px, 2svh, 16px);
+    margin: 12px 0 16px;
+  }
+  [data-section="test"] .single-gauge-card {
+    padding: 12px clamp(10px, 4vw, 18px);
+  }
+  [data-section="test"] .gauge {
+    width: clamp(190px, min(72vw, 34svh), 260px);
+    margin: 10px auto 14px;
+  }
+  [data-section="test"] .test-visuals .chart {
+    height: clamp(140px, 22svh, 190px);
+    min-height: 140px;
+  }
+}
+
 </style>
 </head>
 <body>
