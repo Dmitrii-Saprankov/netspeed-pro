@@ -361,6 +361,17 @@ body{min-height:100vh}
   [data-section="test"] .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 
+
+/* Tab visibility guard: section visibility must win over panel layout rules */
+[data-section].tab-hidden{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+[data-section]:not(.tab-hidden){
+  visibility:visible;
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 </head>
