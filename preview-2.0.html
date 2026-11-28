@@ -308,6 +308,55 @@ body{min-height:100vh}
 [data-section="test"]{min-height:0!important;height:auto!important;display:block!important;justify-content:initial!important;}
 [data-section="test"]>.panel-content{display:block!important;overflow:hidden!important;}
 [data-section="test"].collapsed{height:auto!important;min-height:0!important;}
+
+/* Fit the complete test dashboard and footer to the available viewport */
+html,body{min-height:100%;margin:0}
+body{min-height:100svh}
+.wrap{
+  min-height:100svh!important;
+  height:auto;
+  padding:clamp(6px,1.2svh,14px) clamp(10px,1.5vw,20px) clamp(4px,.8svh,10px)!important;
+  gap:0;
+}
+.top{flex:0 0 auto;margin-bottom:clamp(5px,1svh,10px)!important}
+.nav{flex:0 0 auto;margin-bottom:clamp(5px,1svh,10px)!important}
+.footer{flex:0 0 auto;margin-top:auto!important;padding-top:6px!important;padding-bottom:2px!important}
+@media(min-width:701px){
+  [data-section="test"]:not(.collapsed){
+    min-height:0!important;
+    height:auto!important;
+    padding:clamp(8px,1.35svh,16px) clamp(12px,1.6vw,24px)!important;
+    margin-bottom:clamp(4px,.7svh,6px)!important;
+  }
+  [data-section="test"]>.panel-toggle{margin-bottom:clamp(3px,.65svh,8px)!important;padding-bottom:clamp(2px,.45svh,6px)!important}
+  [data-section="test"]>.panel-content{min-height:0!important}
+  [data-section="test"] .test-visuals{margin:clamp(4px,.8svh,10px) 0!important;gap:clamp(10px,1.5vw,22px)!important}
+  [data-section="test"] .single-gauge-card{padding:clamp(5px,.9svh,12px) clamp(6px,.8vw,12px)!important}
+  [data-section="test"] .metric-switch{margin-bottom:clamp(4px,.8svh,10px)!important;gap:clamp(6px,.8vw,12px)!important}
+  [data-section="test"] .gauge{width:clamp(155px,min(23vw,27svh),270px)!important;margin:clamp(3px,.7svh,9px) auto!important}
+  [data-section="test"] .test-visuals .chart{height:clamp(115px,20svh,215px)!important;min-height:clamp(115px,20svh,215px)!important}
+  [data-section="test"] .stats{gap:clamp(4px,.7vw,8px)!important}
+  [data-section="test"] .stats .stat{height:clamp(44px,7svh,60px)!important;min-height:clamp(44px,7svh,60px)!important;padding:4px 7px!important}
+  [data-section="test"] .actions{margin-top:clamp(3px,.7svh,8px)!important;gap:6px!important}
+  [data-section="test"] .actions button{min-height:clamp(30px,4.5svh,38px)!important;padding:5px 10px!important}
+}
+@media(max-width:700px){
+  .wrap{padding:8px 10px 5px!important}
+  .top{margin-bottom:7px!important}
+  .nav{margin-bottom:7px!important}
+  [data-section="test"]:not(.collapsed){padding:10px!important;margin-bottom:5px!important}
+  [data-section="test"] .test-visuals{margin:8px 0 10px!important;gap:8px!important}
+  [data-section="test"] .gauge{width:clamp(165px,min(68vw,27svh),230px)!important;margin:7px auto 9px!important}
+  [data-section="test"] .test-visuals .chart{height:clamp(105px,16svh,155px)!important;min-height:105px!important}
+  [data-section="test"] .stats .stat{height:52px!important;min-height:52px!important}
+  .footer{font-size:9px!important}
+}
+@media(max-height:680px) and (min-width:701px){
+  .top .note{display:none}
+  [data-section="test"] .test-visuals .chart{height:112px!important;min-height:112px!important}
+  [data-section="test"] .gauge{width:clamp(145px,20svh,190px)!important}
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 </head>
