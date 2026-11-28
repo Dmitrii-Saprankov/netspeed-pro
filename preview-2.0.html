@@ -357,6 +357,78 @@ body{min-height:100svh}
   [data-section="test"] .gauge{width:clamp(145px,20svh,190px)!important}
 }
 
+
+/* Viewport-fitted home screen: distribute available height without clipping */
+@media (min-width:701px){
+  html,body{height:100%;min-height:100%;overflow-x:hidden}
+  .wrap{
+    height:100svh!important;
+    min-height:0!important;
+    max-height:100svh;
+    display:flex!important;
+    flex-direction:column!important;
+    box-sizing:border-box!important;
+    overflow:visible;
+  }
+  .top,.nav,.footer{flex:0 0 auto}
+  [data-section="test"]:not(.collapsed){
+    flex:1 1 auto!important;
+    min-height:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    overflow:hidden;
+  }
+  [data-section="test"]>.panel-toggle{flex:0 0 auto}
+  [data-section="test"]>.panel-content{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:space-between;
+    overflow:visible!important;
+  }
+  [data-section="test"] .test-visuals{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    align-items:center;
+  }
+  [data-section="test"] .single-gauge-card,
+  [data-section="test"] .chart-card{min-height:0!important}
+  [data-section="test"] .gauge{width:clamp(140px,min(22vw,25svh),270px)!important}
+  [data-section="test"] .test-visuals .chart{
+    height:clamp(100px,18svh,210px)!important;
+    min-height:clamp(100px,18svh,210px)!important;
+  }
+  [data-section="test"] .stats .stat{
+    height:clamp(42px,6.8svh,60px)!important;
+    min-height:clamp(42px,6.8svh,60px)!important;
+  }
+}
+@media (max-height:760px) and (min-width:701px){
+  .wrap{padding-top:5px!important;padding-bottom:3px!important}
+  .top{margin-bottom:4px!important}
+  .nav{margin-bottom:4px!important}
+  [data-section="test"]{padding-top:8px!important;padding-bottom:8px!important}
+  [data-section="test"]>.panel-toggle{margin-bottom:2px!important;padding-bottom:2px!important}
+  [data-section="test"] .test-visuals{margin:3px 0!important;gap:8px!important}
+  [data-section="test"] .metric-switch{margin-bottom:4px!important}
+  [data-section="test"] .gauge{margin:2px auto!important}
+  [data-section="test"] .actions{margin-top:2px!important}
+  .footer{line-height:1.1!important}
+}
+@media (max-width:700px){
+  .wrap{min-height:100svh!important;display:flex!important;flex-direction:column!important}
+  .footer{margin-top:auto!important}
+  [data-section="test"]:not(.collapsed){flex:0 0 auto!important}
+}
+@media (max-height:620px) and (max-width:700px){
+  .top{margin-bottom:4px!important}
+  .nav{margin-bottom:4px!important}
+  [data-section="test"] .gauge{width:clamp(140px,42vw,190px)!important}
+  [data-section="test"] .test-visuals .chart{height:100px!important;min-height:100px!important}
+  [data-section="test"] .stats .stat{height:46px!important;min-height:46px!important}
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 </head>
