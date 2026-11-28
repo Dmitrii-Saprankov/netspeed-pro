@@ -372,6 +372,7 @@ body{min-height:100vh}
   visibility:visible;
 }
 
+[data-section="test"] .stats .stat strong{font-size:16px!important}
 </style>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 </head>
@@ -395,6 +396,17 @@ body{min-height:100vh}
   <div style="overflow-x:auto"><table><thead><tr><th>Повтор</th><th>Download</th><th>Upload</th><th>Время</th></tr></thead><tbody id="repeatRows"><tr><td colspan="4" class="note">Результаты появятся после теста</td></tr></tbody></table></div>
  </section>
  <section class="panel" data-section="connection">
+  <h2 class="section-title">Подключение</h2>
+  <div class="data-grid">
+   <div class="data-item"><small>IP</small><strong id="ip">Определение…</strong></div>
+   <div class="data-item"><small>Провайдер / ASN</small><strong id="isp">—</strong></div>
+   <div class="data-item"><small>Регион</small><strong id="region">—</strong></div>
+   <div class="data-item"><small>Браузерная оценка канала</small><strong id="linkInfo">—</strong></div>
+  </div>
+  <p class="note" id="connectionStatus">Данные подключения будут обновлены при запуске теста.</p>
+  <p class="note">Тестовый endpoint: Cloudflare Speed (Anycast). Это не гарантирует фиксированный город тестового сервера.</p>
+ </section>
+<section class="panel" data-section="connection">
   <h2 class="section-title">Диагностика и трафик</h2>
   <div class="two">
    <div class="data-grid">
@@ -411,17 +423,6 @@ body{min-height:100vh}
   </div>
   <p class="note" style="margin-top:12px">Размер блоков адаптируется к скорости соединения; искусственного ограничения Мбит/с нет.</p>
   <p class="note" style="margin-top:12px">Ping измеряется HTTP-запросом до тестового endpoint, а не ICMP. Потерю IP-пакетов браузерный тест напрямую не измеряет. HTTP-ошибки — отдельная метрика неуспешных тестовых запросов.</p>
- </section>
- <section class="panel" data-section="connection">
-  <h2 class="section-title">Подключение</h2>
-  <div class="data-grid">
-   <div class="data-item"><small>IP</small><strong id="ip">Определение…</strong></div>
-   <div class="data-item"><small>Провайдер / ASN</small><strong id="isp">—</strong></div>
-   <div class="data-item"><small>Регион</small><strong id="region">—</strong></div>
-   <div class="data-item"><small>Браузерная оценка канала</small><strong id="linkInfo">—</strong></div>
-  </div>
-  <p class="note" id="connectionStatus">Данные подключения будут обновлены при запуске теста.</p>
-  <p class="note">Тестовый endpoint: Cloudflare Speed (Anycast). Это не гарантирует фиксированный город тестового сервера.</p>
  </section>
  <section class="panel" data-section="professional"><h2 class="section-title">Профессиональные настройки</h2><div class="controls"><div class="group"><span class="label">Количество потоков</span><button class="stream active" data-stream="auto">AUTO</button><button class="stream" data-stream="1">1</button><button class="stream" data-stream="2">2</button><button class="stream" data-stream="4">4</button><button class="stream" data-stream="6">6</button></div><div class="group"><span class="label">Точность измерения</span><button class="mode active" data-mode="economy">Экономичный</button><button class="mode" data-mode="accuracy">Точный</button></div></div></section>
  <section class="panel" data-section="analytics">
