@@ -476,6 +476,9 @@ body[data-theme=light] .chart,body[data-theme=light] .analytics-chart{background
 }
 @media(prefers-reduced-motion:reduce){.gauge{filter:none}}
 
+
+/* Native collapsed state must override any section-specific display rules */
+.panel-content[hidden]{display:none!important}
 </style>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 </head>
