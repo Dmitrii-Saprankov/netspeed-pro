@@ -437,7 +437,7 @@ body{min-height:100vh}
 const $=id=>document.getElementById(id);
 const DOWN='https://speed.cloudflare.com/__down',UP='https://speed.cloudflare.com/__up';
 let selectedStreams='auto',mode='economy',running=false,controller=null,runId=0;
-const MAX_TRAFFIC_BYTES=1024*1024*1024;let trafficBudgetUsed=0;
+const MAX_TRAFFIC_BYTES=10*1024*1024*1024;let trafficBudgetUsed=0;
 let graph=[],lastError='',totals={down:0,up:0,service:0},req={ok:0,all:0,fail:0};
 let results={down:[],up:[]},actualStreams=2;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -522,7 +522,7 @@ async function run(){
    if(trafficBudgetUsed>=MAX_TRAFFIC_BYTES&&i<2){incomplete=true;break;}
   }
   const d=median(results.down),u=median(results.up);liveSpeeds.down=d;liveSpeeds.up=u;paintGauge(displayMetric,liveSpeeds[displayMetric]);calcStability();
-  if(incomplete||results.down.length!==3||results.up.length!==3){const done=results.down.length+results.up.length;setStatus(`Тест неполный · достигнут лимит трафика 1 ГБ · завершено ${done} из 6 этапов; результаты не сохранены в историю`);}
+  if(incomplete||results.down.length!==3||results.up.length!==3){const done=results.down.length+results.up.length;setStatus(`Тест неполный · достигнут лимит трафика 10 ГиБ · завершено ${done} из 6 этапов; результаты не сохранены в историю`);}
   else{setProgress(100);setStatus(`Тест завершён · Download ${fmt(d)} Mbps · Upload ${fmt(u)} Mbps`);renderScore();saveHistory();}
  }catch(e){setStatus(e.message==='Остановлено'?'Тест остановлен':`Ошибка теста: ${e.message}`);calcStability()}
  finally{if(thisRun===runId){running=false;controller=null;$('start').disabled=false;$('stop').disabled=true;updateReq();updateTraffic()}}
